@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://buce23qkhfeit"]
+
+[ext_resource type="Script" uid="uid://dddil5v8p0ty3" path="res://Scripts/test_grafik.gd" id="1_118px"]
+[ext_resource type="PackedScene" uid="uid://cc8xakcgyunhw" path="res://Scenes/Grafik.tscn" id="1_osq1k"]
+
+[node name="Control" type="Control" unique_id=135677117]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_118px")
+
+[node name="GrafikUtama" parent="." unique_id=1634880377 instance=ExtResource("1_osq1k")]
+position = Vector2(22.780014, 209.65002)

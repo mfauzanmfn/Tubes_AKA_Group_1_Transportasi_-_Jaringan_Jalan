@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cc8xakcgyunhw"]
+
+[ext_resource type="Script" uid="uid://ckwv2vhiqh8uw" path="res://Scripts/ScriptGrafik.gd" id="1_o3qny"]
+[ext_resource type="Script" uid="uid://62ocy5lalsub" path="res://Scripts/AreaGrafik.gd" id="2_xtoim"]
+
+[node name="GrafikUtama" type="Node2D" unique_id=1634880377]
+script = ExtResource("1_o3qny")
+
+[node name="AreaGrafik" type="Node2D" parent="." unique_id=1324005425]
+script = ExtResource("2_xtoim")
+lebar_grafik = 456.0
+tinggi_grafik = 180.0
+
+[node name="GarisIteratif" type="Line2D" parent="AreaGrafik" unique_id=2109168089]
+width = 3.0
+default_color = Color(0, 0.47843137, 1, 1)
+
+[node name="GarisRekursif" type="Line2D" parent="AreaGrafik" unique_id=1886342939]
+width = 3.0
+default_color = Color(1, 0.21568628, 0, 1)
