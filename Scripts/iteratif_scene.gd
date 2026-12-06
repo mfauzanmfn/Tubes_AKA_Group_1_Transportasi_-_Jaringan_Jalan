@@ -8,12 +8,23 @@ extends Control
 var nilai_a: int
 var nilai_b: int
 
+enum State {INTRO, READY, SHAKING_LINEEDIT, OUTRO}
+var current_state = State.READY
+
 func _ready() -> void:
 	start_button.pressed.connect(_on_start_button_pressed)
 	
 func _on_start_button_pressed() -> void:
+	match  current_state:
+		State.INTRO:
+			return
+		State.READY:
+			pass
+		State.SHAKING_LINEEDIT:
+			return
+		State.OUTRO:
+			return
 	var is_valid = true
-	
 	if line_edit_a.text.is_empty():
 		shake_lineedit(line_edit_a)
 		is_valid = false
@@ -37,6 +48,7 @@ func _on_start_button_pressed() -> void:
 	uji_grafik(nilai_a, nilai_b)
 	
 func shake_lineedit(line_edit: LineEdit):
+	set_state(State.SHAKING_LINEEDIT)
 	line_edit.pivot_offset = line_edit.size / 2
 	var default_style = line_edit.get_theme_stylebox("normal").duplicate()
 	var default_color = default_style.bg_color
@@ -53,6 +65,7 @@ func shake_lineedit(line_edit: LineEdit):
 	tween.tween_property(line_edit, "rotation_degrees", 0.0, 0.1)
 	await tween.finished
 	default_style.bg_color = default_color
+	set_state(State.READY)
 	line_edit.add_theme_stylebox_override("normal", default_style)
 	
 func uji_grafik(a, b):
@@ -61,9 +74,35 @@ func uji_grafik(a, b):
 	var waktu_iter
 	var waktu_rekursif
 	while i <= n:
-		waktu_iter = i * a 
+		waktu_iter = i * a * i * 0.5
 		waktu_rekursif = i * b
 		grafik_utama.tambah_data(waktu_iter, waktu_rekursif)
 		i += 1
 	
 	grafik_utama._mulai_animasi()
+
+func set_state(new_state: State):
+	if current_state == new_state:
+		return
+	_exit_state(current_state)
+	current_state = new_state
+	_enter_state(new_state)
+	
+func _enter_state(state: State):
+	match state:
+		State.READY:
+			pass
+		State.SHAKING_LINEEDIT:
+			pass
+		State.OUTRO:
+			pass
+			
+
+func _exit_state(state: State):
+	match state:
+		State.INTRO:
+			pass
+		State.READY:
+			pass
+		State.SHAKING_LINEEDIT:
+			pass
