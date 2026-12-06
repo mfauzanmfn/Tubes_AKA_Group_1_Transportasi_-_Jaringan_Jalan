@@ -1,11 +1,182 @@
 [gd_scene format=3 uid="uid://bxm14o2yho80h"]
 
+[ext_resource type="Texture2D" uid="uid://u60t0v4po1fo" path="res://Assets/UI/Buttons/iteratif_button_normal.png.png" id="1_6pedr"]
+[ext_resource type="Script" uid="uid://brh51am8mopaw" path="res://Scripts/menu.gd" id="1_ma218"]
+[ext_resource type="Texture2D" uid="uid://bbe80726top3h" path="res://Assets/UI/Buttons/iteratif_button_pressed.png" id="2_syfuq"]
+[ext_resource type="Texture2D" uid="uid://bsfvop3moh2fe" path="res://Assets/UI/Buttons/Rekursif_Button_normal.png.png" id="3_s2c3o"]
+[ext_resource type="Texture2D" uid="uid://bdubnyxqw71u8" path="res://Assets/UI/Buttons/Rekursif_Button_pressed.png.png" id="4_ma218"]
+[ext_resource type="FontFile" uid="uid://c1ys2bgcig020" path="res://Assets/Fonts/RobotoMono-VariableFont_wght.ttf" id="6_idohh"]
+[ext_resource type="Texture2D" uid="uid://c5loecyf2e627" path="res://Assets/UI/Buttons/Exit_button_normal.png.png" id="7_3jcrr"]
+[ext_resource type="Texture2D" uid="uid://uofgak3sdl6r" path="res://Assets/UI/Buttons/Exit_button_pressed.png.png" id="8_aobxe"]
+
 [sub_resource type="Gradient" id="Gradient_beu5a"]
 offsets = PackedFloat32Array(1)
 colors = PackedColorArray(0.38039216, 1, 0.6784314, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_wp5od"]
 gradient = SubResource("Gradient_beu5a")
+
+[sub_resource type="Animation" id="Animation_s2c3o"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HBoxContainer/IteratifButtonContainer/IteratifButton:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 200)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HBoxContainer/RekursifButtonContainer/RekursifButton:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 200)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Label:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(185.5, -40)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Exit_button_container/exit_button:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -64)]
+}
+
+[sub_resource type="Animation" id="Animation_ma218"]
+resource_name = "button_in"
+length = 0.6333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HBoxContainer/IteratifButtonContainer/IteratifButton:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(0.46651655, 0.3789291),
+"update": 0,
+"values": [Vector2(0, 200), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HBoxContainer/RekursifButtonContainer/RekursifButton:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(0.466, 0.378),
+"update": 0,
+"values": [Vector2(0, 200), Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Label:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3846493),
+"transitions": PackedFloat32Array(0.40612614, 0.36602142),
+"update": 0,
+"values": [Vector2(185.5, -40), Vector2(185.5, 50)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Exit_button_container/exit_button:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.356),
+"transitions": PackedFloat32Array(0.42044812, 0.39229202),
+"update": 0,
+"values": [Vector2(0, -64), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_idohh"]
+resource_name = "button_in"
+length = 0.6333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HBoxContainer/IteratifButtonContainer/IteratifButton:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(0.3789291, 0.46651655),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 200)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HBoxContainer/RekursifButtonContainer/RekursifButton:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(0.378, 0.466),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 200)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Label:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3846),
+"transitions": PackedFloat32Array(0.36602142, 0.40612614),
+"update": 0,
+"values": [Vector2(185.5, 50), Vector2(185.5, -40)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Exit_button_container/exit_button:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.356),
+"transitions": PackedFloat32Array(0.37892917, 0.42044818),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -64)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_idohh"]
+_data = {
+&"RESET": SubResource("Animation_s2c3o"),
+&"button_in": SubResource("Animation_ma218"),
+&"button_out": SubResource("Animation_idohh")
+}
 
 [node name="Menu" type="Control" unique_id=711046466]
 layout_mode = 3
@@ -14,6 +185,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_ma218")
+iteratif_button_pressed_texture = ExtResource("2_syfuq")
+rekursif_button_pressed_texture = ExtResource("4_ma218")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=234078191]
 layout_mode = 1
@@ -26,25 +200,64 @@ texture = SubResource("GradientTexture2D_wp5od")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=2140233677]
 layout_mode = 1
-anchors_preset = 8
+anchors_preset = -1
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.0
 offset_top = -20.0
-offset_right = 20.0
+offset_right = -130.0
 offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 30
+theme_override_constants/separation = 260
 
 [node name="IteratifButtonContainer" type="Control" parent="HBoxContainer" unique_id=327075560]
 layout_mode = 2
+size_flags_horizontal = 4
 
 [node name="IteratifButton" type="TouchScreenButton" parent="HBoxContainer/IteratifButtonContainer" unique_id=1206404584]
+position = Vector2(0, 200)
+texture_normal = ExtResource("1_6pedr")
+texture_pressed = ExtResource("2_syfuq")
 
 [node name="RekursifButtonContainer" type="Control" parent="HBoxContainer" unique_id=803322393]
 layout_mode = 2
+size_flags_horizontal = 4
 
 [node name="RekursifButton" type="TouchScreenButton" parent="HBoxContainer/RekursifButtonContainer" unique_id=1592565752]
+position = Vector2(0, 200)
+texture_normal = ExtResource("3_s2c3o")
+texture_pressed = ExtResource("4_ma218")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=783247563]
+libraries/ = SubResource("AnimationLibrary_idohh")
+
+[node name="Label" type="Label" parent="." unique_id=1889269514]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -72.5
+offset_top = -40.0
+offset_right = 72.5
+offset_bottom = -17.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("6_idohh")
+text = "Pilih Algoritma"
+
+[node name="Exit_button_container" type="Control" parent="." unique_id=170552454]
+anchors_preset = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 50.0
+offset_bottom = 50.0
+
+[node name="exit_button" type="TouchScreenButton" parent="Exit_button_container" unique_id=133839607]
+position = Vector2(0, -64)
+texture_normal = ExtResource("7_3jcrr")
+texture_pressed = ExtResource("8_aobxe")
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[connection signal="pressed" from="Exit_button_container/exit_button" to="." method="_on_exit_button_pressed"]

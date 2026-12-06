@@ -8,8 +8,8 @@ script = ExtResource("1_o3qny")
 
 [node name="AreaGrafik" type="Node2D" parent="." unique_id=1324005425]
 script = ExtResource("2_xtoim")
-lebar_grafik = 456.0
-tinggi_grafik = 180.0
+lebar_grafik = 306.0
+tinggi_grafik = 140.0
 
 [node name="GarisIteratif" type="Line2D" parent="AreaGrafik" unique_id=2109168089]
 width = 3.0

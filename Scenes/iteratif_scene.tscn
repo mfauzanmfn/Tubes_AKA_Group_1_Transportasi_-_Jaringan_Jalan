@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://740ubxhd4fru"]
+
+[ext_resource type="FontFile" uid="uid://c1ys2bgcig020" path="res://Assets/Fonts/RobotoMono-VariableFont_wght.ttf" id="1_ifxyq"]
+[ext_resource type="Script" uid="uid://4mgtlxh42ow3" path="res://Scripts/iteratif_scene.gd" id="1_qwbfo"]
+[ext_resource type="PackedScene" uid="uid://cc8xakcgyunhw" path="res://Scenes/Grafik.tscn" id="2_nycsk"]
+[ext_resource type="Texture2D" uid="uid://dbw7wwyyvurls" path="res://Assets/UI/Buttons/Start_button_normal.png.png" id="3_qwbfo"]
+[ext_resource type="Texture2D" uid="uid://bf6n8cxjamsge" path="res://Assets/UI/Buttons/Start_button_pressed.png.png" id="4_xdvwi"]
+
+[sub_resource type="Gradient" id="Gradient_beu5a"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(0.38039216, 1, 0.6784314, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ml66x"]
+gradient = SubResource("Gradient_beu5a")
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xdvwi"]
+
+[node name="Control" type="Control" unique_id=557381304]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qwbfo")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2090373314]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_ml66x")
+
+[node name="Label" type="Label" parent="." unique_id=883065732]
+layout_mode = 0
+offset_left = 5.0
+offset_right = 505.0
+offset_bottom = 47.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_ifxyq")
+text = "masukkan nilai a dan b
+(untuk testing belum mencari FPB/KPK)"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=486013032]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 10.0
+offset_top = -32.0
+offset_right = 103.0
+offset_bottom = 32.0
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=829323115]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=455605523]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_ifxyq")
+text = "a:"
+
+[node name="LineEdit_a" type="LineEdit" parent="VBoxContainer/HBoxContainer" unique_id=2079658112]
+layout_mode = 2
+theme_override_colors/caret_color = Color(0.95, 0.95, 0.95, 1)
+theme_override_fonts/font = ExtResource("1_ifxyq")
+virtual_keyboard_type = 2
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="VBoxContainer" unique_id=571308907]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer3" unique_id=140174419]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_ifxyq")
+text = "b:"
+
+[node name="LineEdit_b" type="LineEdit" parent="VBoxContainer/HBoxContainer3" unique_id=761355152]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_ifxyq")
+virtual_keyboard_type = 2
+
+[node name="GrafikUtama" parent="." unique_id=1634880377 instance=ExtResource("2_nycsk")]
+position = Vector2(161.46829, 201.85732)
+
+[node name="Start button container" type="Control" parent="." unique_id=767029287]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -50.0
+offset_right = 50.0
+offset_bottom = -10.0
+grow_vertical = 0
+
+[node name="Start button" type="TouchScreenButton" parent="Start button container" unique_id=1773698629]
+texture_normal = ExtResource("3_qwbfo")
+texture_pressed = ExtResource("4_xdvwi")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1868565979]
+libraries/ = SubResource("AnimationLibrary_xdvwi")
+
+[connection signal="pressed" from="Start button container/Start button" to="." method="_on_start_button_pressed"]
