@@ -11,7 +11,7 @@ var current_state: State = State.INTRO
 @export var rekursif_button_pressed_texture: Texture2D
 
 func _ready() -> void:
-	animation_player.animation_finished.connect(_on_animation_player_animation_finished.bind("button_in"))
+	animation_player.animation_finished.connect(_on_animation_player_animation_finished)
 	iteratif_button.pressed.connect(on_button_pressed.bind(iteratif_button))
 	rekursif_button.pressed.connect(on_button_pressed.bind(rekursif_button))
 	exit_button.pressed.connect(_on_exit_button_pressed)
@@ -26,7 +26,7 @@ func on_button_pressed(pressed_button: TouchScreenButton):
 			return
 		State.READY:
 			if pressed_button == iteratif_button:
-				print("iteratif")
+				get_tree().change_scene_to_file(SceneManager.Scenes_path["iteratif_scene"])
 			else:
 				print("rekursif")
 			
@@ -57,7 +57,9 @@ func _exit_state(state: State):
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "button_in":
 		set_state(State.READY)
-
+	elif anim_name == "button_out":
+		get_tree().change_scene_to_file(SceneManager.Scenes_path["main_menu"])
+		
 func _on_exit_button_pressed() -> void:
 	match current_state:
 		State.INTRO:

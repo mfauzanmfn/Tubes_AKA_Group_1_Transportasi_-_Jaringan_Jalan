@@ -14,6 +14,10 @@ config/name="Tubes_AKA_Group_1_Transportasi & Jaringan Jalan"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
 
+[autoload]
+
+SceneManager="*uid://dh8dekiky5i21"
+
 [display]
 
 window/size/viewport_width=516

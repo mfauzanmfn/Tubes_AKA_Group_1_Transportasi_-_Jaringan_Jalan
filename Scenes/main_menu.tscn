@@ -1,0 +1,163 @@
+[gd_scene format=3 uid="uid://n6l5dnh7258q"]
+
+[ext_resource type="FontFile" uid="uid://ddh8qf2gpapcp" path="res://Assets/Fonts/Pixelate-Regular.ttf" id="1_28flt"]
+[ext_resource type="Script" uid="uid://12uunrktuqnh" path="res://Scripts/main_menu.gd" id="1_ce3w2"]
+[ext_resource type="Texture2D" uid="uid://dbw7wwyyvurls" path="res://Assets/UI/Buttons/Start_button_normal.png.png" id="2_1ehe0"]
+[ext_resource type="Texture2D" uid="uid://bf6n8cxjamsge" path="res://Assets/UI/Buttons/Start_button_pressed.png.png" id="3_ce3w2"]
+
+[sub_resource type="Gradient" id="Gradient_3jcrr"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(0.38039216, 1, 0.6784314, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_48xlc"]
+gradient = SubResource("Gradient_3jcrr")
+
+[sub_resource type="Animation" id="Animation_1ehe0"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(124.5, 50)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Start_button_container/Start_Button:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ce3w2"]
+resource_name = "masuk"
+length = 1.2666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.0666667),
+"transitions": PackedFloat32Array(0.53588665, 1),
+"update": 0,
+"values": [Vector2(124.5, 50), Vector2(124.5, -75)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Start_button_container/Start_Button:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.23333333, 0.8),
+"transitions": PackedFloat32Array(0.9012503, 1.2745612, 0.46651652),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -10), Vector2(0, 120)]
+}
+
+[sub_resource type="Animation" id="Animation_n45e2"]
+resource_name = "masuk"
+length = 1.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.39229202, 0.53588665),
+"update": 0,
+"values": [Vector2(124.5, -75), Vector2(124.5, 50)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Start_button_container/Start_Button:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.23333333, 0.56666666),
+"transitions": PackedFloat32Array(0.46651652, 0.49821064, 0.9012474),
+"update": 0,
+"values": [Vector2(0, 120), Vector2(0, -10), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_n45e2"]
+_data = {
+&"RESET": SubResource("Animation_1ehe0"),
+&"masuk_algoritma": SubResource("Animation_ce3w2"),
+&"masuk_menu": SubResource("Animation_n45e2")
+}
+
+[node name="Main_Menu" type="Control" unique_id=238564382]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ce3w2")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2044252343]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_48xlc")
+
+[node name="Label" type="Label" parent="." unique_id=1619026555]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -133.5
+offset_top = 50.0
+offset_right = 133.5
+offset_bottom = 119.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.972549, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("1_28flt")
+theme_override_font_sizes/font_size = 32
+text = "Kompleksitas FPB 
+Iteratif vs Rekursif"
+horizontal_alignment = 1
+
+[node name="Start_button_container" type="Control" parent="." unique_id=311255864]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = 20.0
+offset_right = 20.0
+offset_bottom = 60.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Start_Button" type="TouchScreenButton" parent="Start_button_container" unique_id=1890538178]
+texture_normal = ExtResource("2_1ehe0")
+texture_pressed = ExtResource("3_ce3w2")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1749941622]
+libraries/ = SubResource("AnimationLibrary_n45e2")
+
+[connection signal="pressed" from="Start_button_container/Start_Button" to="." method="_on_touch_screen_button_pressed"]
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

@@ -1,20 +1,20 @@
 [gd_scene format=3 uid="uid://bxm14o2yho80h"]
 
-[ext_resource type="Texture2D" uid="uid://u60t0v4po1fo" path="res://Assets/UI/Buttons/iteratif_button_normal.png.png" id="1_6pedr"]
-[ext_resource type="Script" uid="uid://brh51am8mopaw" path="res://Scripts/menu.gd" id="1_ma218"]
-[ext_resource type="Texture2D" uid="uid://bbe80726top3h" path="res://Assets/UI/Buttons/iteratif_button_pressed.png" id="2_syfuq"]
-[ext_resource type="Texture2D" uid="uid://bsfvop3moh2fe" path="res://Assets/UI/Buttons/Rekursif_Button_normal.png.png" id="3_s2c3o"]
-[ext_resource type="Texture2D" uid="uid://bdubnyxqw71u8" path="res://Assets/UI/Buttons/Rekursif_Button_pressed.png.png" id="4_ma218"]
-[ext_resource type="FontFile" uid="uid://c1ys2bgcig020" path="res://Assets/Fonts/RobotoMono-VariableFont_wght.ttf" id="6_idohh"]
-[ext_resource type="Texture2D" uid="uid://c5loecyf2e627" path="res://Assets/UI/Buttons/Exit_button_normal.png.png" id="7_3jcrr"]
-[ext_resource type="Texture2D" uid="uid://uofgak3sdl6r" path="res://Assets/UI/Buttons/Exit_button_pressed.png.png" id="8_aobxe"]
+[ext_resource type="Script" uid="uid://brh51am8mopaw" path="res://Scripts/menu.gd" id="1_hvoet"]
+[ext_resource type="Texture2D" uid="uid://bbe80726top3h" path="res://Assets/UI/Buttons/iteratif_button_pressed.png" id="2_dlh7k"]
+[ext_resource type="Texture2D" uid="uid://bdubnyxqw71u8" path="res://Assets/UI/Buttons/Rekursif_Button_pressed.png.png" id="3_cmvpd"]
+[ext_resource type="Texture2D" uid="uid://u60t0v4po1fo" path="res://Assets/UI/Buttons/iteratif_button_normal.png.png" id="4_hwfxh"]
+[ext_resource type="Texture2D" uid="uid://bsfvop3moh2fe" path="res://Assets/UI/Buttons/Rekursif_Button_normal.png.png" id="5_i37kx"]
+[ext_resource type="FontFile" uid="uid://c1ys2bgcig020" path="res://Assets/Fonts/RobotoMono-VariableFont_wght.ttf" id="6_77qem"]
+[ext_resource type="Texture2D" uid="uid://c5loecyf2e627" path="res://Assets/UI/Buttons/Exit_button_normal.png.png" id="7_rx7hk"]
+[ext_resource type="Texture2D" uid="uid://uofgak3sdl6r" path="res://Assets/UI/Buttons/Exit_button_pressed.png.png" id="8_uwiji"]
 
-[sub_resource type="Gradient" id="Gradient_3jcrr"]
+[sub_resource type="Gradient" id="Gradient_hvoet"]
 offsets = PackedFloat32Array(1)
 colors = PackedColorArray(0.38039216, 1, 0.6784314, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_wp5od"]
-gradient = SubResource("Gradient_3jcrr")
+gradient = SubResource("Gradient_hvoet")
 
 [sub_resource type="Animation" id="Animation_s2c3o"]
 length = 0.001
@@ -178,16 +178,16 @@ _data = {
 &"button_out": SubResource("Animation_idohh")
 }
 
-[node name="Menu" type="Control" unique_id=711046466]
+[node name="Menu_Opsi" type="Control" unique_id=711046466]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_ma218")
-iteratif_button_pressed_texture = ExtResource("2_syfuq")
-rekursif_button_pressed_texture = ExtResource("4_ma218")
+script = ExtResource("1_hvoet")
+iteratif_button_pressed_texture = ExtResource("2_dlh7k")
+rekursif_button_pressed_texture = ExtResource("3_cmvpd")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=234078191]
 layout_mode = 1
@@ -218,8 +218,8 @@ size_flags_horizontal = 4
 
 [node name="IteratifButton" type="TouchScreenButton" parent="HBoxContainer/IteratifButtonContainer" unique_id=1206404584]
 position = Vector2(0, 200)
-texture_normal = ExtResource("1_6pedr")
-texture_pressed = ExtResource("2_syfuq")
+texture_normal = ExtResource("4_hwfxh")
+texture_pressed = ExtResource("2_dlh7k")
 
 [node name="RekursifButtonContainer" type="Control" parent="HBoxContainer" unique_id=803322393]
 layout_mode = 2
@@ -227,8 +227,8 @@ size_flags_horizontal = 4
 
 [node name="RekursifButton" type="TouchScreenButton" parent="HBoxContainer/RekursifButtonContainer" unique_id=1592565752]
 position = Vector2(0, 200)
-texture_normal = ExtResource("3_s2c3o")
-texture_pressed = ExtResource("4_ma218")
+texture_normal = ExtResource("5_i37kx")
+texture_pressed = ExtResource("3_cmvpd")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=783247563]
 libraries/ = SubResource("AnimationLibrary_idohh")
@@ -239,12 +239,12 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -72.5
-offset_top = 50.0
+offset_top = -40.0
 offset_right = 72.5
-offset_bottom = 73.0
+offset_bottom = -17.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("6_idohh")
+theme_override_fonts/font = ExtResource("6_77qem")
 text = "Pilih Algoritma"
 
 [node name="Exit_button_container" type="Control" parent="." unique_id=170552454]
@@ -256,8 +256,8 @@ offset_bottom = 50.0
 
 [node name="exit_button" type="TouchScreenButton" parent="Exit_button_container" unique_id=133839607]
 position = Vector2(0, -64)
-texture_normal = ExtResource("7_3jcrr")
-texture_pressed = ExtResource("8_aobxe")
+texture_normal = ExtResource("7_rx7hk")
+texture_pressed = ExtResource("8_uwiji")
 
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
 [connection signal="pressed" from="Exit_button_container/exit_button" to="." method="_on_exit_button_pressed"]
