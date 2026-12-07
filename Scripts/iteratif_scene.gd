@@ -4,6 +4,7 @@ extends Control
 @onready var grafik_utama: Node2D = $GrafikUtama
 @onready var line_edit_a: LineEdit = $VBoxContainer/HBoxContainer/LineEdit_a
 @onready var line_edit_b: LineEdit = $VBoxContainer/HBoxContainer3/LineEdit_b
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 var nilai_a: int
 var nilai_b: int
@@ -12,7 +13,10 @@ enum State {INTRO, READY, SHAKING_LINEEDIT, OUTRO}
 var current_state = State.READY
 
 func _ready() -> void:
+	animation_player.play("intro")
 	start_button.pressed.connect(_on_start_button_pressed)
+	await  animation_player.animation_finished
+	grafik_utama.visible = true
 	
 func _on_start_button_pressed() -> void:
 	match  current_state:

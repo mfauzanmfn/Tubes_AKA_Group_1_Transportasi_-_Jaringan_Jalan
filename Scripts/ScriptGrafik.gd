@@ -7,6 +7,8 @@ extends Node2D
 var data_iteratif: Array = []
 var data_rekursif: Array = []
 
+var label_sumbu_x: Array = []
+
 var animasi_progress: float = 0.0:
 	set(value):
 		animasi_progress = value
@@ -75,6 +77,22 @@ func _update_visual_grafik():
 			garis_rekursif.add_point(Vector2(interpol_x, interpol_y_rek))
 			break 
 	
+	for lbl in label_sumbu_x:
+		lbl.queue_free()
+	label_sumbu_x.clear()
+	
+	for n in range(5, jumlah_data + 1, 5):
+		var label = Label.new()
+		label.text = str(n)
+		
+		label.add_theme_font_size_override("font_size", 10)
+		label.add_theme_color_override("font_color", Color.BLACK)
+		
+		var pos_x = (n-1) * jarak_x
+		
+		label.position = Vector2(pos_x - 10, 10)
+		area_grafik.add_child(label)
+		label_sumbu_x.append(label)
 	
 	
 	

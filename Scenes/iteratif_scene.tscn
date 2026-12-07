@@ -13,7 +13,90 @@ colors = PackedColorArray(0.38039216, 1, 0.6784314, 1)
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_ml66x"]
 gradient = SubResource("Gradient_beu5a")
 
+[sub_resource type="Animation" id="Animation_xdvwi"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VBoxContainer:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-80, 93)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Start button container/Start button:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 60)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Label:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(5, -55)]
+}
+
+[sub_resource type="Animation" id="Animation_qwbfo"]
+resource_name = "intro"
+length = 1.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VBoxContainer:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.29),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-80, 93), Vector2(5, 93)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Start button container/Start button:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.01),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 60), Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Label:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.88),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(5, -55), Vector2(5, 0)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_xdvwi"]
+_data = {
+&"RESET": SubResource("Animation_xdvwi"),
+&"intro": SubResource("Animation_qwbfo")
+}
 
 [node name="Control" type="Control" unique_id=557381304]
 layout_mode = 3
@@ -36,8 +119,9 @@ texture = SubResource("GradientTexture2D_ml66x")
 [node name="Label" type="Label" parent="." unique_id=883065732]
 layout_mode = 0
 offset_left = 5.0
+offset_top = -55.0
 offset_right = 505.0
-offset_bottom = 47.0
+offset_bottom = -8.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("1_ifxyq")
 text = "masukkan nilai a dan b
@@ -48,9 +132,9 @@ layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
-offset_left = 10.0
+offset_left = -80.0
 offset_top = -32.0
-offset_right = 103.0
+offset_right = 13.0
 offset_bottom = 32.0
 grow_vertical = 2
 
@@ -84,6 +168,7 @@ theme_override_fonts/font = ExtResource("1_ifxyq")
 virtual_keyboard_type = 2
 
 [node name="GrafikUtama" parent="." unique_id=1634880377 instance=ExtResource("2_nycsk")]
+visible = false
 position = Vector2(161.46829, 201.85732)
 
 [node name="Start button container" type="Control" parent="." unique_id=767029287]
@@ -98,6 +183,7 @@ offset_bottom = -10.0
 grow_vertical = 0
 
 [node name="Start button" type="TouchScreenButton" parent="Start button container" unique_id=1773698629]
+position = Vector2(0, 60)
 texture_normal = ExtResource("3_qwbfo")
 texture_pressed = ExtResource("4_xdvwi")
 
