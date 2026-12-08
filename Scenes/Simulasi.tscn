@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://740ubxhd4fru"]
+
+[ext_resource type="Script" uid="uid://4mgtlxh42ow3" path="res://Scripts/Simulasi.gd" id="1_w5ti4"]
+[ext_resource type="FontFile" uid="uid://c1ys2bgcig020" path="res://Assets/Fonts/RobotoMono-VariableFont_wght.ttf" id="2_r43v4"]
+[ext_resource type="PackedScene" uid="uid://cc8xakcgyunhw" path="res://Scenes/Grafik.tscn" id="3_vokn7"]
+[ext_resource type="Script" uid="uid://bwkkiehdy1i3k" path="res://Scripts/algoritma.gd" id="6_r43v4"]
+
+[sub_resource type="Gradient" id="Gradient_beu5a"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(0.38039216, 1, 0.6784314, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ml66x"]
+gradient = SubResource("Gradient_beu5a")
+
+[sub_resource type="Animation" id="Animation_xdvwi"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(5, -55)]
+}
+
+[sub_resource type="Animation" id="Animation_qwbfo"]
+resource_name = "intro"
+length = 1.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.88),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(5, -55), Vector2(5, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xdvwi"]
+_data = {
+&"RESET": SubResource("Animation_xdvwi"),
+&"intro": SubResource("Animation_qwbfo")
+}
+
+[node name="Control" type="Control" unique_id=557381304]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_w5ti4")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2090373314]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_ml66x")
+
+[node name="Label" type="Label" parent="." unique_id=883065732]
+layout_mode = 0
+offset_left = 5.0
+offset_top = -55.0
+offset_right = 505.0
+offset_bottom = -8.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_r43v4")
+text = "masukkan nilai a dan b
+(untuk testing belum mencari FPB/KPK)"
+
+[node name="GrafikUtama" parent="." unique_id=1634880377 instance=ExtResource("3_vokn7")]
+visible = false
+position = Vector2(161.46829, 201.85732)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1868565979]
+libraries/ = SubResource("AnimationLibrary_xdvwi")
+
+[node name="Algoritma" type="Node" parent="." unique_id=630417620]
+script = ExtResource("6_r43v4")

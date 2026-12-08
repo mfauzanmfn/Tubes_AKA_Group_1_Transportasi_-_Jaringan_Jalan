@@ -27,9 +27,10 @@ func on_button_pressed(pressed_button: TouchScreenButton):
 			return
 		State.READY:
 			if pressed_button == iteratif_button:
-				get_tree().change_scene_to_file(SceneManager.Scenes_path["iteratif_scene"])
+				SceneManager.pilihan_algoritma = "iteratif"
 			else:
-				print("rekursif")
+				SceneManager.pilihan_algoritma = "rekursif"
+			get_tree().change_scene_to_file(SceneManager.Scenes_path["simulasi_scene"])
 			
 func set_state(new_state: State):
 	if current_state == new_state:

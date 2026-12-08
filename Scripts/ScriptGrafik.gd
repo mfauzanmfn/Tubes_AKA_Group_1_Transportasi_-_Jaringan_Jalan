@@ -6,8 +6,11 @@ extends Node2D
 
 var data_iteratif: Array = []
 var data_rekursif: Array = []
+var nilai_n: Array = []
 
 var label_sumbu_x: Array = []
+var label_sumbu_y: Array = []
+var garis_grid: Array = []
 
 var animasi_progress: float = 0.0:
 	set(value):
@@ -15,9 +18,10 @@ var animasi_progress: float = 0.0:
 		_update_visual_grafik()
 var tween_grafik: Tween
 
-func tambah_data(waktu_iteratif: float, waktu_rekursif: float):
+func tambah_data(waktu_iteratif: float, waktu_rekursif: float, n: String):
 	data_iteratif.append(waktu_iteratif)
 	data_rekursif.append(waktu_rekursif)
+	nilai_n.append(n)
 	
 func _mulai_animasi():
 	if tween_grafik and tween_grafik.is_running():
@@ -80,27 +84,59 @@ func _update_visual_grafik():
 	for lbl in label_sumbu_x:
 		lbl.queue_free()
 	label_sumbu_x.clear()
+	for lbl in label_sumbu_y:
+		lbl.queue_free()
+	label_sumbu_y.clear()
+	for grid in garis_grid:
+		grid.queue_free()
+	garis_grid.clear()
 	
-	for n in range(5, jumlah_data + 1, 5):
+	for i in range(0, jumlah_data, 5):
+		var pos_x = i * jarak_x
+		
+		var grid_x = Line2D.new()
+		grid_x.add_point(Vector2(pos_x, 0))
+		grid_x.add_point(Vector2(pos_x, -area_grafik.tinggi_grafik))
+		grid_x.default_color = Color(0.5, 0.5, 0.5)
+		grid_x.width = 1.0
+
+		area_grafik.add_child(grid_x)
+		area_grafik.move_child(grid_x, 0)
+		garis_grid.append(grid_x)
+		
 		var label = Label.new()
-		label.text = str(n)
+		label.text = nilai_n[i]
 		
 		label.add_theme_font_size_override("font_size", 10)
 		label.add_theme_color_override("font_color", Color.BLACK)
 		
-		var pos_x = (n-1) * jarak_x
+		
 		
 		label.position = Vector2(pos_x - 10, 10)
 		area_grafik.add_child(label)
 		label_sumbu_x.append(label)
+		
+	var jumlah_label_y	= 5
+	for j in range(jumlah_label_y + 1):
+		var nilai_y = (max_data / jumlah_label_y) * j
+		var pos_y = -(nilai_y * skala_y)
+		
+		var grid_y = Line2D.new()
+		grid_y.add_point(Vector2(0, pos_y))
+		grid_y.add_point(Vector2(area_grafik.lebar_grafik, pos_y))
+		grid_y.default_color = Color(0.5, 0.5, 0.5)
+		grid_y.width = 1.0
 	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
+		area_grafik.add_child(grid_y)
+		area_grafik.move_child(grid_y, 0)
+		garis_grid.append(grid_y)
+		
+		var label = Label.new()
+		label.text = str(int(nilai_y))
+		
+		label.add_theme_font_size_override("font_size", 10)
+		label.add_theme_color_override("font_color", Color.BLACK)
+		
+		label.position = Vector2(-20, pos_y - 5)
+		area_grafik.add_child(label)
+		label_sumbu_y.append(label)
