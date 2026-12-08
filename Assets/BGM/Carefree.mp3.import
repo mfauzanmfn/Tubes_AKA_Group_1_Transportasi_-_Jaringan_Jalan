@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/Carefree.mp3-3de2673aa70ae297fb0cf40b449b2d81
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

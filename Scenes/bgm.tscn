@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://c0cbj56roax6b"]
+
+[ext_resource type="AudioStream" uid="uid://kef60gq3u1d5" path="res://Assets/BGM/Carefree.mp3" id="1_2kasm"]
+
+[node name="BGM" type="Node" unique_id=1927997945]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=249975496]
+stream = ExtResource("1_2kasm")
+autoplay = true

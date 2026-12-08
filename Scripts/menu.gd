@@ -11,13 +11,14 @@ var current_state: State = State.INTRO
 @export var rekursif_button_pressed_texture: Texture2D
 
 func _ready() -> void:
+	animation_player.play("button_in")
 	animation_player.animation_finished.connect(_on_animation_player_animation_finished)
 	iteratif_button.pressed.connect(on_button_pressed.bind(iteratif_button))
 	rekursif_button.pressed.connect(on_button_pressed.bind(rekursif_button))
 	exit_button.pressed.connect(_on_exit_button_pressed)
 	iteratif_button.texture_pressed = iteratif_button.texture_normal
 	rekursif_button.texture_pressed = rekursif_button.texture_normal
-	animation_player.play("button_in")
+	
 	
 
 func on_button_pressed(pressed_button: TouchScreenButton):
