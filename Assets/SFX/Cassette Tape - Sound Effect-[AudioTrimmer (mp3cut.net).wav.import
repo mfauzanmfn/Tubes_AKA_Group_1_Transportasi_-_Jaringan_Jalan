@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://c8rorkrb04m53"
+path="res://.godot/imported/Cassette Tape - Sound Effect-[AudioTrimmer (mp3cut.net).wav-0c7e325bdcd0ef1655db37fe89bbb1f2.sample"
+
+[deps]
+
+source_file="res://Assets/SFX/Cassette Tape - Sound Effect-[AudioTrimmer (mp3cut.net).wav"
+dest_files=["res://.godot/imported/Cassette Tape - Sound Effect-[AudioTrimmer (mp3cut.net).wav-0c7e325bdcd0ef1655db37fe89bbb1f2.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

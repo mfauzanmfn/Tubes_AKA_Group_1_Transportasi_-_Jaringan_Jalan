@@ -30,7 +30,7 @@ func on_button_pressed(pressed_button: TouchScreenButton):
 				SceneManager.pilihan_algoritma = "iteratif"
 			else:
 				SceneManager.pilihan_algoritma = "rekursif"
-			get_tree().change_scene_to_file(SceneManager.Scenes_path["simulasi_scene"])
+			animation_player.play("button_out")
 			
 func set_state(new_state: State):
 	if current_state == new_state:
@@ -60,7 +60,7 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "button_in":
 		set_state(State.READY)
 	elif anim_name == "button_out":
-		get_tree().change_scene_to_file(SceneManager.Scenes_path["main_menu"])
+		get_tree().change_scene_to_file(SceneManager.Scenes_path["simulasi_scene"])
 		
 func _on_exit_button_pressed() -> void:
 	match current_state:

@@ -2,14 +2,25 @@ extends Control
 
 @onready var grafik_utama: Node2D = $GrafikUtama
 @onready var algoritma: Node = $Algoritma
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var back_button: TouchScreenButton = $Back_button_container/Back_button
 
+@onready var label_kpk: Label = $LabelKPK
+var kpk_tween: Tween
+var target_kpk_string: String = ""
+@onready var counter: AudioStreamPlayer = $Counter
 
 var data: Array[int] = []
+
+
 
 func _ready() -> void:
 	for i in range(1, 51):
 		data.append(i * i * 10)
+	back_button.pressed.connect(_on_back_button_pressed)
 	grafik_utama.visible = true
+	animation_player.play("in")
+	await animation_player.animation_finished
 	jalankan_simulasi()
 
 func sortAsc():
@@ -46,3 +57,38 @@ func jalankan_simulasi():
 	grafik_utama._mulai_animasi()
 
 	var hasil_kpk = algoritma.hitung_kpk_keseluruhan(data)
+	animate_kpk(hasil_kpk)
+	
+func animate_kpk(target: String):
+	if kpk_tween:
+		kpk_tween.kill()
+		
+	target_kpk_string = target
+	label_kpk.text = "Waktu Keberangkatan Bersama (KPK): 0"
+	
+	kpk_tween = create_tween()
+	kpk_tween.tween_method(_update_kpk_counter, 0.0, 1.0, 3.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	counter.play()
+	
+func _update_kpk_counter(progress: float):
+	if target_kpk_string.is_empty():
+		return
+	
+	var total_len = target_kpk_string.length()
+	
+	if progress >= 1.0:
+		counter.stop()
+		label_kpk.text = "Waktu Keberangkatan Bersama (KPK): " + target_kpk_string
+		return
+	
+	var current_len = int(total_len * progress)
+	if current_len == 0:
+		label_kpk.text = "Waktu Keberangkatan Bersama (KPK): 0"
+	else:
+		var visible_part = target_kpk_string.substr(total_len - current_len)
+		label_kpk.text = "Waktu Keberangkatan Bersama (KPK): " + visible_part		
+	
+func _on_back_button_pressed() -> void:
+	animation_player.play("out")
+	await animation_player.animation_finished
+	get_tree().change_scene_to_file(SceneManager.Scenes_path["menu_opsi"])

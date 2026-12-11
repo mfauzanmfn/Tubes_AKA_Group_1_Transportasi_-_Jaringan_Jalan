@@ -36,7 +36,7 @@ func _update_visual_grafik():
 	garis_iteratif.clear_points()
 	garis_rekursif.clear_points()
 	
-	var jumlah_data = data_iteratif.size()
+	var jumlah_data = data_iteratif.size() 
 	if jumlah_data < 2:
 		return
 	
@@ -91,7 +91,15 @@ func _update_visual_grafik():
 		grid.queue_free()
 	garis_grid.clear()
 	
+	var list_index_x = []
 	for i in range(0, jumlah_data, 5):
+		list_index_x.append(i)
+	
+	var index_terakhir = jumlah_data - 1
+	if list_index_x[-1] != index_terakhir:
+		list_index_x.append(index_terakhir)
+		
+	for i in list_index_x:
 		var pos_x = i * jarak_x
 		
 		var grid_x = Line2D.new()
@@ -107,12 +115,12 @@ func _update_visual_grafik():
 		var label = Label.new()
 		label.text = nilai_n[i]
 		
-		label.add_theme_font_size_override("font_size", 10)
+		label.add_theme_font_size_override("font_size", 8)
 		label.add_theme_color_override("font_color", Color.BLACK)
 		
 		
 		
-		label.position = Vector2(pos_x - 10, 10)
+		label.position = Vector2(pos_x - 12, 5)
 		area_grafik.add_child(label)
 		label_sumbu_x.append(label)
 		
@@ -132,11 +140,15 @@ func _update_visual_grafik():
 		garis_grid.append(grid_y)
 		
 		var label = Label.new()
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		label.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 		label.text = str(int(nilai_y))
 		
-		label.add_theme_font_size_override("font_size", 10)
+		
+		label.add_theme_font_size_override("font_size", 8)
 		label.add_theme_color_override("font_color", Color.BLACK)
 		
-		label.position = Vector2(-20, pos_y - 5)
+		
+		label.position = Vector2(-4, pos_y - 5)
 		area_grafik.add_child(label)
 		label_sumbu_y.append(label)
