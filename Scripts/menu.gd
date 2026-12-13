@@ -60,7 +60,7 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "button_in":
 		set_state(State.READY)
 	elif anim_name == "button_out":
-		get_tree().change_scene_to_file(SceneManager.Scenes_path["simulasi_scene"])
+		get_tree().change_scene_to_file(SceneManager.Scenes_path["opsi_data"])
 		
 func _on_exit_button_pressed() -> void:
 	match current_state:

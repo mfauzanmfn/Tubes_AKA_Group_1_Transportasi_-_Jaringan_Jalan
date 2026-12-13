@@ -15,14 +15,29 @@ var data: Array[int] = []
 
 
 func _ready() -> void:
-	for i in range(1, 51):
-		data.append(i * i * 10)
+	if SceneManager.pilihan_data == "deret_kuadrat":
+		insert_kuadrat()
+	else:
+		insert_fibo()
 	back_button.pressed.connect(_on_back_button_pressed)
 	grafik_utama.visible = true
 	animation_player.play("in")
 	await animation_player.animation_finished
 	jalankan_simulasi()
 
+func insert_kuadrat():
+	for i in range(1, 51):
+		data.append(i*i*10)
+
+func insert_fibo():
+	data.resize(25)
+	data[0] = 1
+	data[1] = 1
+	for i in range(2, data.size()):
+		var n = data[i-1] + data[i-2]
+		data[i] = n
+	
+	
 func sortAsc():
 	var min_idx: int
 	for i in range(data.size() - 1):
