@@ -53,6 +53,18 @@ tracks/2/keys = {
 "update": 0,
 "values": [Vector2(8, 50)]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("LabelHasil:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(218, 195)]
+}
 
 [sub_resource type="Animation" id="Animation_vokn7"]
 resource_name = "in"
@@ -119,6 +131,18 @@ tracks/2/keys = {
 "update": 0,
 "values": [Vector2(8, 50), Vector2(-130, 50)]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("LabelHasil:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.85),
+"transitions": PackedFloat32Array(0.40612614, 0.40612623),
+"update": 0,
+"values": [Vector2(218, 195), Vector2(218, 300)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_xdvwi"]
 _data = {
@@ -182,7 +206,6 @@ texture_normal = ExtResource("6_vokn7")
 texture_pressed = ExtResource("7_g4nnl")
 
 [node name="LabelHasil" type="Label" parent="." unique_id=1139582108]
-visible = false
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5

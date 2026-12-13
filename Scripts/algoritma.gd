@@ -2,8 +2,8 @@ extends Node
 
 var operasi_iteratif: int = 0
 
-const Cop_iteratif: float = 1.0
-const Cop_rekursif: float = 3.0
+var Cop_iteratif: float = 1.0
+var Cop_rekursif: float = 2.0
 
 func hitung_fpb_iteratif(a: int, b : int) -> Dictionary:
 	operasi_iteratif = 0
@@ -16,6 +16,9 @@ func hitung_fpb_iteratif(a: int, b : int) -> Dictionary:
 	
 	var waktu_selesai = Time.get_ticks_usec()
 	var durasi = float(waktu_selesai - waktu_mulai)/1000.0
+	
+	#if Cop_iteratif <= 0:
+		#Cop_iteratif = durasi
 	
 	return {
 		"hasil" : a,
@@ -32,6 +35,9 @@ func hitung_fpb_rekursif(a: int, b: int) -> Dictionary:
 	var hasil = _rekursif_murni(a, b)
 	var waktu_selesai = Time.get_ticks_usec()
 	var durasi = float(waktu_selesai-waktu_mulai)/1000.0
+	
+	#if Cop_rekursif <= 0:
+		#Cop_rekursif = durasi
 	
 	return {
 		"hasil": hasil,
