@@ -4,7 +4,7 @@ extends Control
 @onready var algoritma: Node = $Algoritma
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var back_button: TouchScreenButton = $Back_button_container/Back_button
-
+@onready var label_hasil: Label = $LabelHasil
 @onready var label_kpk: Label = $LabelKPK
 var kpk_tween: Tween
 var target_kpk_string: String = ""
@@ -70,7 +70,17 @@ func jalankan_simulasi():
 		grafik_utama.tambah_data(t_iteratif, t_rekursif, str(n))
 		
 	grafik_utama._mulai_animasi()
-
+	
+	label_hasil.visible = true
+	var Tn: String
+	if SceneManager.pilihan_algoritma == "iteratif":
+		Tn = str(grafik_utama.data_iteratif[grafik_utama.data_iteratif.size()-1])
+	else:
+		Tn = str(grafik_utama.data_rekursif[grafik_utama.data_rekursif.size()-1])
+	label_hasil.text = ("Algoritma " + SceneManager.pilihan_algoritma + 
+	" memiliki running time " + Tn + 
+	" untuk input size terbesar n = " + str(data[data.size()-1]))
+	
 	var hasil_kpk = algoritma.hitung_kpk_keseluruhan(data)
 	animate_kpk(hasil_kpk)
 	
