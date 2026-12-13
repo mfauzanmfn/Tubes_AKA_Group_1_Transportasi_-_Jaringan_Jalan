@@ -2,8 +2,8 @@ extends Node
 
 var operasi_iteratif: int = 0
 
-var Cop_iteratif: float = 1.0
-var Cop_rekursif: float = 2.0
+var Cop_iteratif: float = 2.0
+var Cop_rekursif: float = 3.0
 
 func hitung_fpb_iteratif(a: int, b : int) -> Dictionary:
 	operasi_iteratif = 0

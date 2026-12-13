@@ -67,7 +67,7 @@ func jalankan_simulasi():
 		var t_iteratif = algoritma.Cop_iteratif * hasil_iter["operasi"]
 		var t_rekursif = algoritma.Cop_rekursif * hasil_rek["operasi"]
 	
-		grafik_utama.tambah_data(t_iteratif, t_rekursif, str(n))
+		grafik_utama.tambah_data(t_iteratif, t_rekursif, str(b))
 		
 	grafik_utama._mulai_animasi()
 	
@@ -79,7 +79,7 @@ func jalankan_simulasi():
 		Tn = str(grafik_utama.data_rekursif[grafik_utama.data_rekursif.size()-1])
 	label_hasil.text = ("Algoritma " + SceneManager.pilihan_algoritma + 
 	" memiliki running time " + Tn + 
-	" untuk input size terbesar n = " + str(data[data.size()-1]))
+	" untuk input size terbesar n = " + str(data[data.size()-2]))
 	
 	var hasil_kpk = algoritma.hitung_kpk_keseluruhan(data)
 	animate_kpk(hasil_kpk)

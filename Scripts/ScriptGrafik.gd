@@ -113,6 +113,7 @@ func _update_visual_grafik():
 		garis_grid.append(grid_x)
 		
 		var label = Label.new()
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		label.text = nilai_n[i]
 		
 		label.add_theme_font_size_override("font_size", 8)
@@ -120,7 +121,7 @@ func _update_visual_grafik():
 		
 		
 		
-		label.position = Vector2(pos_x - 12, 5)
+		label.position = Vector2(pos_x-3, 4)
 		area_grafik.add_child(label)
 		label_sumbu_x.append(label)
 		
