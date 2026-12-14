@@ -31,7 +31,8 @@ func on_button_pressed(pressed_button: TouchScreenButton):
 			else:
 				SceneManager.pilihan_algoritma = "rekursif"
 			animation_player.play("button_out")
-			
+			await animation_player.animation_finished
+			get_tree().change_scene_to_file(SceneManager.Scenes_path["opsi_data"])
 func set_state(new_state: State):
 	if current_state == new_state:
 		return
@@ -45,7 +46,6 @@ func _enter_state(state: State):
 			iteratif_button.texture_pressed = iteratif_button_pressed_texture
 			rekursif_button.texture_pressed = rekursif_button_pressed_texture
 		State.OUTRO:
-			animation_player.play("button_out")
 			iteratif_button.texture_pressed = iteratif_button.texture_normal
 			rekursif_button.texture_pressed = rekursif_button.texture_normal
 
@@ -59,14 +59,10 @@ func _exit_state(state: State):
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "button_in":
 		set_state(State.READY)
-	elif anim_name == "button_out":
-		get_tree().change_scene_to_file(SceneManager.Scenes_path["opsi_data"])
 		
 func _on_exit_button_pressed() -> void:
-	match current_state:
-		State.INTRO:
-			pass
-		State.READY:
-			set_state(State.OUTRO)
-		State.OUTRO:
-			pass
+	set_state(State.OUTRO)
+	animation_player.play("button_out")
+	await animation_player.animation_finished
+	get_tree().change_scene_to_file(SceneManager.Scenes_path["main_menu"])
+	pass

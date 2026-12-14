@@ -13,7 +13,7 @@ config_version=5
 config/name="Tubes_AKA_Group_1_Transportasi & Jaringan Jalan"
 run/main_scene="uid://n6l5dnh7258q"
 config/features=PackedStringArray("4.7", "Mobile")
-config/icon="res://icon.svg"
+config/icon="uid://bl8kqcchwa231"
 
 [autoload]
 
@@ -40,3 +40,4 @@ pointing/emulate_touch_from_mouse=true
 textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="mobile"
+textures/vram_compression/import_etc2_astc=true
